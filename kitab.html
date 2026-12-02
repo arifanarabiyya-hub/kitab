@@ -131,6 +131,7 @@ table.gt th { background: var(--lv-soft); font-family: var(--f-ui); font-size: 9
 .toc .u { font-weight: 700; color: var(--lv); white-space: nowrap; }
 .toc .p { font-family: var(--f-num); color: var(--ink2); text-align: left; }
 .cover { padding: 0; background: #0f4c45; color: #f3e7cc; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.cover-img { padding: 0; background: #0d443d; } .cover-img img { width: 100%; height: 100%; display: block; }
 .cover .frame { position: absolute; inset: 30px; border: 3px solid #c9a24a; border-radius: 4px; }
 .cover .frame::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(201,162,74,.6); }
 .cover h1 { font-family: 'Amiri', serif; font-size: 64px; margin: 0; line-height: 1.2; }
@@ -321,7 +322,7 @@ const leaf = n => icon(n);
 
 /* ---------- الصفحات ---------- */
 const P = [];
-P.push('<div class="page cover"><div class="frame"></div><div style="font-size:13px;letter-spacing:.5px">سلسلة تعليم العربية لطلاب العلوم الشرعية</div><h1>العربية</h1><h2>بين يدي طالب العلم</h2><div class="star"><span>A1</span></div><div style="font-size:17px">المستوى الأول · المبتدئ</div><div style="font-size:13px;margin-top:4px;opacity:.85">«خطوات أولى»</div><div style="position:absolute;bottom:62px;font-size:12.5px">مجمع السيرة النبوية</div></div>');
+P.push('<div class="page cover cover-img"><img src="assets/img/cover-front.svg" alt="الغلاف الأمامي"></div>');
 P.push('<div class="page" style="display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px"><div style="font-family:Amiri,serif;font-size:32px;color:var(--lv)">العربية بين يدي طالب العلم</div><div style="font-size:14px">الكتاب الأول · المستوى A1 (المبتدئ)</div><div style="font-size:10.5px;color:var(--ink2)">كتاب الطالب — الطبعة التجريبية</div>' +
   '<div class="g2 eqh" style="margin:20px 20px;text-align:start"><div class="box"><b style="font-size:10.5px">إعداد</b><div style="font-size:10.4px;line-height:1.7">صالح حزام · موسى بكار · فاتح يلماز · أحمد أبو سالم · محمد ضياء</div></div><div class="box"><b style="font-size:10.5px">مراجعة</b><div style="font-size:10px">اللجنة الشرعية واللغوية</div></div><div class="box"><b style="font-size:10.5px">الفئة</b><div style="font-size:10px">طلاب العلوم الشرعية الناطقون بالتركية</div></div><div class="box"><b style="font-size:10.5px">مكوّنات</b><div style="font-size:10px">كتاب الطالب · تسجيلات صوتية · مسابقة لكل درس</div></div></div>' +
   '<div style="font-size:9px;color:var(--ink2)">جميع الحقوق محفوظة · الصور الواقعية من مكتبات مجانية الترخيص</div>' +
@@ -414,7 +415,7 @@ P.push('<div class="page">' + run('الوحدة 7 · في المكتبة', 'مر
   box('أقيّم نفسي', U.review.selfCheck.map(s => '<div style="font-size:9.8px">' + grp(-1, [esc(s)]) + '</div>').join(''), { noAns: true, tr: 'Kendimi değerlendiriyorum' }) + '</div>' +
   sec('list', 'الدرسان الثاني والثالث في لمحة', 'Diğer dersler') + '<div class="g2 eqh">' + [U.lesson2, U.lesson3].map((l, i) => '<div class="box"><b style="font-family:var(--f-book);font-size:12.2px;color:var(--lv)">' + (i + 2) + '. ' + esc(l.title) + '</b> ' + tr(l.tr) + '<div style="font-size:9.2px;color:var(--ink2);margin:2px 0">' + esc(l.scene) + '</div><div class="opts" style="gap:4px;font-size:10.6px">' + l.vocab.map(v => '<span class="ph" style="padding:0 6px" data-say="' + esc(strip(v)) + '">' + v + '</span>').join('') + '</div><div style="font-size:9.2px;margin-top:3px"><b>القاعدة:</b> ' + esc(l.grammar) + '</div></div>').join('') + '</div>' +
   sec('trophy', 'مسابقة الوحدة', 'Ünite yarışması') + '<div class="quiz"><div class="qr">' + qrCells + '</div><div style="font-size:9.8px">30 سؤالاً من الدروس الثلاثة: مفردات، تراكيب، استماع، قاعدة، شواهد. يرى المعلم تقريراً بنتيجة كل طالب.</div><a class="qbtn" href="quiz/demo.html">ابدأ</a></div>' + folio('١٢٩') + '</div>');
-P.push('<div class="page cover"><div class="frame"></div><div style="font-family:Amiri,serif;font-size:26px;margin-bottom:12px">العربية بين يدي طالب العلم</div><div style="max-width:420px;font-size:12.2px;line-height:1.9">سلسلة تواصلية في أربعة مستويات، تعلّم طالب العلم العربيةَ ليعيش بها ويتحدث ويحاور، في بيئته العلمية المحافظة: المسجد والحلقة والسكن والمكتبة.</div><div style="display:flex;gap:8px;margin-top:22px">' + ['A1', 'A2', 'B1', 'B2'].map((c, i) => '<span style="border:1.5px solid #c9a24a;border-radius:99px;padding:2px 12px;font-family:var(--f-num);font-weight:700;' + (i ? 'opacity:.6' : '') + '">' + c + '</span>').join('') + '</div><div style="position:absolute;bottom:62px;font-size:12px">مجمع السيرة النبوية</div></div>');
+P.push('<div class="page cover cover-img"><img src="assets/img/cover-back.svg" alt="الغلاف الخلفي"></div>');
 
 /* ---------- حالة الإجابات (تُحفظ على الجهاز) ---------- */
 const S = store.get('kitab-a1', {}); const save = () => store.set('kitab-a1', S);
